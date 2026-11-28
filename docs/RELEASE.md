@@ -46,4 +46,4 @@ On the deployed URL, in Safari on an iPhone:
 
 ## Deploy
 
-See the README (Cloudflare Pages). Build with `npm run packs && npm run build`, then upload `dist/`. Do not deploy a `dist/` that lacks `packs/` (language downloads would 404).
+See [DEPLOYMENT.md](DEPLOYMENT.md) (Cloudflare Pages). Build with `npm run packs && npm run build`, then upload `dist/`. Do not deploy a `dist/` that lacks `packs/` (language downloads would 404).
