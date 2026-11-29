@@ -1,39 +1,44 @@
 <div align="center">
 
-<img src="brand/banner.svg" alt="Overtone: Read it. Say it. Sing it." width="100%">
+<picture>
+  <img src="brand/banner.svg" alt="Overtone: Read it. Say it. Sing it." width="100%">
+</picture>
 
-# Overtone
+<br>
+<br>
 
-**Learn the songs you love: read the lyrics, understand every word, and sing along.**
-A local-first lyrics learner for Korean, Japanese, Mandarin and Cantonese.
+![Status](https://img.shields.io/badge/status-pre--release-0F6E56?style=flat-square&labelColor=2C2C2A)
+[![License](https://img.shields.io/badge/license-MIT-0F6E56?style=flat-square&labelColor=2C2C2A)](LICENSE)
+![Stack](https://img.shields.io/badge/stack-TypeScript%20%C2%B7%20React-0F6E56?style=flat-square&labelColor=2C2C2A)
+![Hosted on](https://img.shields.io/badge/hosted%20on-Cloudflare-0F6E56?style=flat-square&labelColor=2C2C2A)
 
-<p>
-  <a href="LICENSE"><img src="docs/badges/license.svg" alt="License: MIT"></a>
-  <a href="#install-it"><img src="docs/badges/pwa.svg" alt="PWA: installable"></a>
-  <a href="#principles"><img src="docs/badges/offline.svg" alt="Offline first"></a>
-  <a href="#principles"><img src="docs/badges/backend.svg" alt="No backend"></a>
-  <a href="#principles"><img src="docs/badges/tracking.svg" alt="No tracking"></a>
-  <img src="docs/badges/languages.svg" alt="Languages: Korean, Japanese, Mandarin, Cantonese">
-  <br>
-  <img src="docs/badges/react.svg" alt="React 19">
-  <img src="docs/badges/typescript.svg" alt="TypeScript strict">
-  <img src="docs/badges/vite.svg" alt="Vite 8">
-  <img src="docs/badges/playwright.svg" alt="Tested with Playwright">
-</p>
+**Learn the songs you love: read the lyrics, understand every word, and sing along.** A local-first lyrics learner for Korean, Japanese, Mandarin and Cantonese.
 
-[Features](#features) · [Screenshots](#screenshots) · [Install it](#install-it) · [Run it locally](#run-it-locally) · [Deploy](#deploy-your-own) · [How it works](#how-it-works) · [Contributing](CONTRIBUTING.md)
+[Getting started](#getting-started) · [Documentation](#documentation)
 
 </div>
 
----
+## Getting started
 
-## Why Overtone?
+Requires Node.js 22+ and npm.
+
+```bash
+git clone https://github.com/DefinitivedCode/Overtone.git
+cd Overtone
+npm ci
+npm run packs   # builds the language packs into public/packs (first run downloads ~240 MB of sources)
+npm run dev
+```
+
+Open http://localhost:5173. To use it on a phone, deploy the static build (see [Deployment](docs/DEPLOYMENT.md)) and install it as described under [Install it](#install-it).
+
+## Usage
 
 Singing along in a language you are still learning is slow: you hunt for a romanisation, paste words into a dictionary, and lose your place. Overtone puts all of it on one screen. Paste the lyrics (or pull them from the free LRCLIB database), and every word gets its pronunciation, its meaning on a tap, and a progress check you can tick off line by line.
 
-It is designed first for the **iPhone Home Screen**, works **offline** once installed (checked on a real iPhone, including after the app is swiped away), needs **no account and no server of its own**, and keeps your lyrics and library on your device. What can leave the device is listed under [Private by design](#features).
+It is designed first for the **iPhone Home Screen**, works **offline** once installed (checked on a real iPhone, including after the app is swiped away), needs **no account and no server of its own**, and keeps your lyrics and library on your device. What can leave the device is listed under **Private by design** below.
 
-## Features
+### Features
 
 | | |
 |---|---|
@@ -47,7 +52,7 @@ It is designed first for the **iPhone Home Screen**, works **offline** once inst
 | **Romanised lyrics** | Paste romanised Korean or Japanese and review a suggested original-script version. With the Korean dictionary installed, Korean spellings are ordered so real words come first. Japanese starts as kana, and with the Japanese dictionary installed common kanji are offered as extra options (not for conjugated verbs, names or slang). Nothing changes until you accept. Mandarin and Cantonese are not supported. |
 | **Private by design** | No analytics, no third-party scripts or fonts, a strict content security policy. Your songs, progress and settings never leave the device. The only network requests are to the app's own origin (the app itself and the language packs you choose to download; your host's ordinary request logs apply) and, **only when you use Search online**, to `lrclib.net`, which receives the title and artist you typed. |
 
-## Screenshots
+### Screenshots
 
 <div align="center">
 
@@ -63,61 +68,13 @@ It is designed first for the **iPhone Home Screen**, works **offline** once inst
 
 The practice text in the screenshots was written for this project; it is not a real song.
 
-## Install it
+### Install it
 
 Open your deployed copy in Safari on an iPhone, tap **Share → Add to Home Screen**, then launch it from the Home Screen. Do this before relying on it: an installed app gets its own storage and is much less likely to be cleared. It also works in Chrome and on the desktop.
 
 **Back up your songs.** Settings → Backup & storage → Export backup saves one JSON file you can import on any device. Overtone reminds you after a week of unsaved changes.
 
-## Principles
-
-- **Local-first.** Songs, progress, corrections and settings live in IndexedDB on your device.
-- **Offline-first.** After the first visit the app shell works with no network. Language data is downloaded once (from the same site) and then used offline.
-- **No backend.** It is a folder of static files. Free to host anywhere.
-- **Honest about accuracy.** Pronunciation comes from established open libraries and dictionaries. Uncertain readings are marked, and anything can be corrected. See [accuracy and limits](#accuracy-and-limits).
-
-## Run it locally
-
-Node 22 or newer.
-
-```bash
-git clone https://github.com/DefinitivedCode/Overtone.git
-cd Overtone
-npm ci
-npm run packs   # builds the language packs into public/packs (first run downloads ~240 MB of sources)
-npm run dev     # http://localhost:5173
-```
-
-| Script | What it does |
-|---|---|
-| `npm run verify` | packs, lint, typecheck, unit tests, production build, Playwright (WebKit + Chromium) |
-| `npm run test:ling` | linguistic accuracy and dictionary coverage suites |
-| `npm run brand` | regenerate icons, splash screens and the banner from `brand/*.svg` |
-| `npm run licences` | regenerate the About & licences data |
-
-Install the browsers for the end-to-end tests once with `npx playwright install chromium webkit`.
-
-## Deploy your own
-
-The build is static. `npm run build` also writes `dist/_headers` (strict CSP, `nosniff`, immutable caching for hashed assets and versioned packs) for Cloudflare Pages and Netlify.
-
-```bash
-npm run packs && npm run build
-npx wrangler pages deploy dist --project-name overtone    # Cloudflare Pages
-```
-
-For GitHub Pages use a base path: `VITE_BASE=/<repo>/ npm run build`, then publish `dist/`. Build locally rather than on a build server, because the packs download large source files.
-
-## How it works
-
-- **Language engine** (`src/engine`): runs in a Web Worker. Korean uses its own rule-based romaniser; Japanese uses Lindera/IPADIC (WASM) with Hepburn and furigana alignment; Mandarin uses pinyin-pro and a CC-CEDICT max-match segmenter; Cantonese uses to-jyutping with CC-Canto.
-- **Language packs** (`scripts/packs`): dictionaries are built from pinned, checksummed upstream sources into versioned files that install into IndexedDB in blocks.
-- **Corrections** are a render-time overlay, so editing never re-runs analysis and Learn, Karaoke and Clean update together.
-- **PWA**: a small generated service worker precaches the shell (about 1.6 MiB) and serves packs cache-first.
-
-Architecture decisions, with measurements, are in [`docs/adr`](docs/adr). The original plan is in [`planning/`](planning/README.md).
-
-## Accuracy and limits
+## Limitations
 
 - Every linguistic test fixture was written by the project author, **not reviewed by a fluent speaker**, so scores are consistency checks, not proof of native-level accuracy. Details in [`docs/LINGUISTIC_REPORT.md`](docs/LINGUISTIC_REPORT.md).
 - Japanese gives one contextual reading per word; rare names and poetic readings may need correcting.
@@ -128,13 +85,34 @@ Architecture decisions, with measurements, are in [`docs/adr`](docs/adr). The or
 
 ## Documentation
 
-[`PROGRESS`](docs/PROGRESS.md) · [`KNOWN_LIMITATIONS`](docs/KNOWN_LIMITATIONS.md) · [`LINGUISTIC_REPORT`](docs/LINGUISTIC_REPORT.md) · [`TRACEABILITY`](docs/TRACEABILITY.md) · [`RELEASE`](docs/RELEASE.md) · [`IOS_VERIFICATION`](docs/IOS_VERIFICATION.md) · [`review`](docs/review/README.md)
+- **[How it works](docs/ARCHITECTURE.md)**: the principles, the language engine, language packs, the corrections overlay and the service worker.
+- **[Architecture decisions](docs/adr)**: one record per design decision, with measurements.
+- **[Development](docs/DEVELOPMENT.md)**: all scripts, the full verification run and end-to-end test setup.
+- **[Deployment](docs/DEPLOYMENT.md)**: deploying the static build to Cloudflare Pages, Netlify or GitHub Pages.
+- **[Release checklist](docs/RELEASE.md)**: automated gates, content checks and the manual iPhone test for v0.1.0.
+- **[Known limitations](docs/KNOWN_LIMITATIONS.md)**: the full list of known limits and gaps.
+- **[Linguistic report](docs/LINGUISTIC_REPORT.md)**: accuracy and dictionary coverage results per language.
+- **[iPhone verification](docs/IOS_VERIFICATION.md)**: the real-device checklist and what has been verified so far.
+- **[Fluent-speaker review](docs/review/README.md)**: ready-made review sheets for each language.
+- **[Traceability](docs/TRACEABILITY.md)**: each acceptance criterion mapped to its test.
+- **[Progress](docs/PROGRESS.md)**: the build log, milestone by milestone.
+- **[Original plan](planning/README.md)**: the design system and implementation plan the project started from.
+- **[Contributing](CONTRIBUTING.md)**: setting up, checks before a pull request, ground rules and reporting problems.
 
-## Licences and credits
+## Credits
 
-- **Overtone's source code** is released under the [MIT License](LICENSE).
-- **Language data is not MIT.** The dictionaries downloaded by the app are under CC BY-SA family licences (JMdict, CC-CEDICT, CC-Canto, Wiktionary, kengdic), and the Japanese tokenizer uses IPADIC terms. Attribution is shown in the app under **Settings → About & licences** (generated by `npm run licences`) and in `scripts/packs/sources.json`. If you redistribute built packs, the ShareAlike terms apply to them.
-- **Instrument Serif** is under the SIL Open Font License.
+- Made by [DefinitivedCode](https://github.com/DefinitivedCode) · [masonmau.com](https://masonmau.com)
+- **Language data is not MIT.** The dictionaries downloaded by the app keep their own licences, and if you redistribute built packs, the ShareAlike terms apply to them. Attribution is shown in the app under **Settings → About & licences** (generated by `npm run licences`) and in `scripts/packs/sources.json`.
+  - [JMdict](https://www.edrdg.org/): Japanese–English dictionary, by the Electronic Dictionary Research and Development Group, under CC BY-SA 4.0 (EDRDG licence).
+  - [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict): Chinese–English dictionary, community maintained and published by MDBG, under CC BY-SA 4.0.
+  - [CC-Canto](https://cantonese.org): Cantonese dictionary and readings, by Pleco, under CC BY-SA 3.0.
+  - [Wiktionary](https://en.wiktionary.org): Korean definitions by the English Wiktionary contributors, via [kaikki.org](https://kaikki.org), under CC BY-SA 4.0 and GFDL.
+  - [kengdic](https://github.com/garfieldnate/kengdic): Korean–English dictionary, by Joe Speigle and contributors, maintained by Nathan Glenn, under CC BY-SA 3.0.
+  - [Lindera](https://github.com/lindera/lindera) with IPADIC: the Japanese tokenizer, under MIT, with the dictionary under IPADIC terms.
+- [Instrument Serif](https://github.com/Instrument/instrument-serif): the display typeface, by the Instrument Serif Project Authors, under the SIL Open Font License.
+- [LRCLIB](https://lrclib.net): the free lyrics database used by the optional online search.
 - **Lyrics** belong to their owners. Overtone ships none and stores only what you add or explicitly save from LRCLIB, for personal study.
 
-Made by [DefinitivedCode](https://github.com/DefinitivedCode).
+## License
+
+MIT. See [LICENSE](LICENSE).
